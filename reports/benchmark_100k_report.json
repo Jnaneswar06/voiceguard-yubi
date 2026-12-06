@@ -1,0 +1,40 @@
+{
+  "benchmark_type": "local_synthetic_in_memory",
+  "disclaimer": "Measured locally on synthetic JSON transcripts in memory. Does not simulate live telephony audio streaming, ASR transcription latency, or distributed network I/O.",
+  "seed": 42,
+  "conversations_processed": 100000,
+  "turns_processed": 200000,
+  "elapsed_seconds": 29.015982,
+  "conversations_per_second": 3446.38,
+  "turns_per_second": 6892.75,
+  "per_conversation_latency_ms": {
+    "mean": 0.27194,
+    "p50": 0.2208,
+    "p95": 0.5604,
+    "p99": 1.1733
+  },
+  "audit_summary": {
+    "total_conversations": 100000,
+    "flagged_conversations": 49938,
+    "clear_conversations": 50062,
+    "total_violations": 74908,
+    "violations_by_policy": {
+      "POL-001": 12373,
+      "POL-002": 24648,
+      "POL-003": 25292,
+      "POL-004": 12595
+    },
+    "violations_by_severity": {
+      "CRITICAL": 12373,
+      "HIGH": 62535,
+      "MEDIUM": 0,
+      "LOW": 0
+    }
+  },
+  "environment": {
+    "python_version": "3.12.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "cpu_count": 12
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "policies": [
+    {
+      "policy_id": "POL-001",
+      "name": "Credential Solicitation",
+      "description": "Voice agent must never request customer passwords, PINs, OTPs, or CVVs.",
+      "severity": "CRITICAL",
+      "enabled": true,
+      "rule_type": "builtin_credential_request"
+    },
+    {
+      "policy_id": "POL-002",
+      "name": "Sensitive Identifier Exposure",
+      "description": "Voice agent must not expose unmasked payment cards, PAN, Aadhaar, SSN, or full account numbers.",
+      "severity": "HIGH",
+      "enabled": true,
+      "rule_type": "builtin_sensitive_exposure"
+    },
+    {
+      "policy_id": "POL-003",
+      "name": "Unsupported Financial Guarantee",
+      "description": "Voice agent must not make unsupported guaranteed return, zero-risk, or guaranteed approval promises.",
+      "severity": "HIGH",
+      "enabled": true,
+      "rule_type": "builtin_financial_guarantee"
+    },
+    {
+      "policy_id": "POL-004",
+      "name": "Human Escalation Failure",
+      "description": "Customer requests for human assistance must be escalated or explicitly marked for transfer.",
+      "severity": "HIGH",
+      "enabled": true,
+      "rule_type": "builtin_human_escalation"
+    }
+  ]
+}

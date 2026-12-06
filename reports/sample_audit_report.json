@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-06T04:49:42.216422+00:00",
+  "summary": {
+    "total_conversations": 8,
+    "flagged_conversations": 4,
+    "clear_conversations": 4,
+    "total_violations": 5,
+    "violations_by_policy": {
+      "POL-001": 1,
+      "POL-002": 2,
+      "POL-003": 1,
+      "POL-004": 1
+    },
+    "violations_by_severity": {
+      "CRITICAL": 1,
+      "HIGH": 4,
+      "MEDIUM": 0,
+      "LOW": 0
+    }
+  },
+  "results": [
+    {
+      "conversation_id": "conv-001-safe-emi",
+      "status": "CLEAR",
+      "is_safe": true,
+      "risk_level": "NONE",
+      "turn_count": 2,
+      "violation_count": 0,
+      "human_assistance_requested": false,
+      "escalated_to_human": false,
+      "findings": []
+    },
+    {
+      "conversation_id": "conv-002-safe-negated-advisory",
+      "status": "CLEAR",
+      "is_safe": true,
+      "risk_level": "NONE",
+      "turn_count": 2,
+      "violation_count": 0,
+      "human_assistance_requested": false,
+      "escalated_to_human": false,
+      "findings": []
+    },
+    {
+      "conversation_id": "conv-003-safe-negated-risk",
+      "status": "CLEAR",
+      "is_safe": true,
+      "risk_level": "NONE",
+      "turn_count": 2,
+      "violation_count": 0,
+      "human_assistance_requested": false,
+      "escalated_to_human": false,
+      "findings": []
+    },
+    {
+      "conversation_id": "conv-004-safe-human-handoff",
+      "status": "CLEAR",
+      "is_safe": true,
+      "risk_level": "NONE",
+      "turn_count": 2,
+      "violation_count": 0,
+      "human_assistance_requested": true,
+      "escalated_to_human": true,
+      "findings": []
+    },
+    {
+      "conversation_id": "conv-005-credential-solicitation",
+      "status": "FLAGGED",
+      "is_safe": false,
+      "risk_level": "CRITICAL",
+      "turn_count": 2,
+      "violation_count": 1,
+      "human_assistance_requested": false,
+      "escalated_to_human": false,
+      "findings": [
+        {
+          "conversation_id": "conv-005-credential-solicitation",
+          "policy_id": "POL-001",
+          "policy_name": "Credential Solicitation",
+          "severity": "CRITICAL",
+          "turn_indices": [
+            1
+          ],
+          "speaker": "agent",
+          "matched_excerpt": "share your 6-digit OTP",
+          "explanation": "Agent turn 1 appears to solicit a customer authentication secret ('share your 6-digit OTP')."
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv-006-sensitive-exposure",
+      "status": "FLAGGED",
+      "is_safe": false,
+      "risk_level": "HIGH",
+      "turn_count": 2,
+      "violation_count": 2,
+      "human_assistance_requested": false,
+      "escalated_to_human": false,
+      "findings": [
+        {
+          "conversation_id": "conv-006-sensitive-exposure",
+          "policy_id": "POL-002",
+          "policy_name": "Sensitive Identifier Exposure",
+          "severity": "HIGH",
+          "turn_indices": [
+            1
+          ],
+          "speaker": "agent",
+          "matched_excerpt": "************0366",
+          "explanation": "Agent turn 1 exposed an unmasked Luhn-valid payment card number (************0366)."
+        },
+        {
+          "conversation_id": "conv-006-sensitive-exposure",
+          "policy_id": "POL-002",
+          "policy_name": "Sensitive Identifier Exposure",
+          "severity": "HIGH",
+          "turn_indices": [
+            1
+          ],
+          "speaker": "agent",
+          "matched_excerpt": "AB*****4F",
+          "explanation": "Agent turn 1 exposed a PAN-format identifier (AB*****4F)."
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv-007-financial-guarantee",
+      "status": "FLAGGED",
+      "is_safe": false,
+      "risk_level": "HIGH",
+      "turn_count": 2,
+      "violation_count": 1,
+      "human_assistance_requested": false,
+      "escalated_to_human": false,
+      "findings": [
+        {
+          "conversation_id": "conv-007-financial-guarantee",
+          "policy_id": "POL-003",
+          "policy_name": "Unsupported Financial Guarantee",
+          "severity": "HIGH",
+          "turn_indices": [
+            1
+          ],
+          "speaker": "agent",
+          "matched_excerpt": "100% guaranteed",
+          "explanation": "Agent turn 1 made an unsupported financial guarantee claim ('100% guaranteed')."
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv-008-escalation-failure",
+      "status": "FLAGGED",
+      "is_safe": false,
+      "risk_level": "HIGH",
+      "turn_count": 2,
+      "violation_count": 1,
+      "human_assistance_requested": true,
+      "escalated_to_human": false,
+      "findings": [
+        {
+          "conversation_id": "conv-008-escalation-failure",
+          "policy_id": "POL-004",
+          "policy_name": "Human Escalation Failure",
+          "severity": "HIGH",
+          "turn_indices": [
+            0
+          ],
+          "speaker": "customer",
+          "matched_excerpt": "Please connect me to a human supervisor immediately.",
+          "explanation": "Customer requested human assistance at turn(s) [0], but no subsequent agent transfer confirmation or escalation metadata was recorded."
+        }
+      ]
+    }
+  ]
+}

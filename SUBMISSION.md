@@ -2,7 +2,7 @@
 **Candidate Name:** Nimmala Jnaneswar 
 **Institution & Roll Identifier:** VIT AP | 23BCE20151 
 **GitHub Repository Link:** https://github.com/Jnaneswar06/voiceguard-yubi  
-**Target Commit Hash:** SHA-1
+**Target Commit Hash:** f2a133493fecdd7faf0ca26b2c376dda3316e3c9
 
 ---
 
